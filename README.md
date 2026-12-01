@@ -2,7 +2,9 @@
 
 A [Translator++](https://dreamsavior.net/docs/translator/) add-on for translating and modding both the Japanese PlayStation 2 (`SLPM_659.36`) and Windows PC (2005) releases of *Princess Maker 4*.
 
-> **Note:** This repository provides the parser and build tools, not a pre-made English patch. You will need your own clean Japanese PS2 ISO (`SLPM_659.36`) or Japanese PC release.
+> **Legal notice & ownership requirement:** No game files, ROMs, ISOs, or BIOS files are included, hosted, or linked in this repository or its releases. **You must legally own a copy of *Princess Maker 4*** (`SLPM_659.36` for PS2 or the 2005 Japanese PC release) and supply your own clean dump.
+>
+> Looking to play in English? Download the PS2 binary delta patch (`.xdelta`) from **[Releases (`patch-en-v1.0.0`)](https://github.com/Retromon-chan/tpp-pm4Ps2/releases/tag/patch-en-v1.0.0)** and follow the **[How to patch](#english-patch-ps2)** guide below.
 
 ![Princess Maker 4 title screen with the English main menu][cover]
 
@@ -52,6 +54,67 @@ One add-on covers both the PlayStation 2 disc and the 2005 Japanese Windows rele
 | 12-character English name-entry keyboard | Optional (Inject) | — |
 | Graphical UI & all 1,263 CG/sprite sheets | Yes (PNG / Krita) | — |
 | Safe non-destructive output | Separate `.translated.iso` | Rebuilds `script` (keeps `script.orig_backup`) |
+
+## English Patch (PS2)
+
+### Disclaimer
+
+* **Unofficial, free, non-commercial fan translation:** This patch is not affiliated with, endorsed by, or connected to GAINAX, GeneX, CyberFront, Bliss Brain, Sony, or Dreamsavior.
+* **You must own the game:** To use this patch, you must legally own an original Japanese PlayStation 2 copy of *Princess Maker 4* (`SLPM_659.36`) and dump your own clean ISO from your disc.
+* **Delta patch only — no copyrighted game data:** Releases contain only an `xdelta3` binary difference file (`.xdelta`) and documentation. No ROMs, ISOs, game executables, BIOS files, or copyrighted game assets are distributed or linked here. Do not ask for or share links to pirated copies.
+
+### Download
+
+Download `Princess-Maker-4-PS2-English-Patch-v1.0.0.zip` from **[Releases (`patch-en-v1.0.0`)](https://github.com/Retromon-chan/tpp-pm4Ps2/releases/tag/patch-en-v1.0.0)**.
+
+### Required base ISO
+
+Verify that your legally dumped Japanese PS2 DVD ISO matches this clean Redump image before patching:
+
+| Field | Value |
+| --- | --- |
+| Disc ID / Serial | `SLPM_659.36` (`SLPM-65936`) |
+| Exact size | `1,379,336,192` bytes |
+| CRC32 | `10b7d297` |
+| MD5 | `17ddec2ce540be058a92b45195de9f14` |
+| SHA-1 | `b02fd6f6c1066a649a8f069ed4cdc53951164d56` |
+| SHA-256 | `c859012152ad35216bbf6cf964e16dc0c37f454a2d6f8731f41e91054b8dc522` |
+
+> **Compressed images:** If your dump is stored as `.chd`, `.gz`, `.zip`, or `.7z`, decompress it back to a raw `.iso` before patching. You can recompress the patched `.iso` to `.chd` afterward.
+
+### How to patch
+
+#### Option 1 — Delta Patcher (Recommended GUI, Windows / Linux / macOS)
+
+1. Download **Delta Patcher** from its official releases page: [marco-calautti/DeltaPatcher](https://github.com/marco-calautti/DeltaPatcher/releases).
+2. Extract `Princess-Maker-4-PS2-English-Patch-v1.0.0.zip` so `Princess-Maker-4-PS2-English-v1.0.0.xdelta` is in a regular folder.
+3. Open **Delta Patcher**.
+4. Next to **Original file**, choose your clean Japanese `SLPM_659.36` `.iso`.
+5. Next to **XDelta patch**, choose `Princess-Maker-4-PS2-English-v1.0.0.xdelta`.
+6. *(Recommended)* Open the gear menu and ensure **Backup original file** is checked so your original Japanese ISO is preserved.
+7. Click **Apply patch** and wait for completion.
+
+#### Option 2 — `xdelta3` CLI (Windows / Linux / macOS)
+
+Install official [xdelta3](https://github.com/jmacd/xdelta-gpl/releases) (`brew install xdelta` on macOS, `sudo apt install xdelta3` on Debian/Ubuntu), then run:
+
+```bash
+xdelta3 -d -s "Princess Maker 4 (Japan).iso" "Princess-Maker-4-PS2-English-v1.0.0.xdelta" "Princess Maker 4 (English).iso"
+```
+
+This creates a separate patched ISO without altering your original dump.
+
+### Verify your patched ISO (optional)
+
+Your patched `v1.0.0` ISO should match:
+
+* **Size:** `1,379,336,192` bytes
+* **CRC32:** `f8ef97cc`
+* **MD5:** `954e3bb56cb5a6da182533fbcf6cb5a1`
+* **SHA-1:** `b5da8aa7bcb16253b06a1824aa4c51bd79405de5`
+* **SHA-256:** `18c608293bfee214f6d276afe61d9f2bbe6cf63f30b30a83910b445e6a00de73`
+
+If patching fails with `XD3_INVALID_INPUT` or a checksum error, your source file does not match the clean Japanese `SLPM_659.36` ISO above.
 
 ## Inside Translator++
 
